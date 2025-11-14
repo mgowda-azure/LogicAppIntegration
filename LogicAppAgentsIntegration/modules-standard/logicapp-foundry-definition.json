@@ -1,0 +1,55 @@
+{
+    "definition": {
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "triggers": {
+            "RecurrenceTrigger": {
+                "type": "Recurrence",
+                "recurrence": {
+                    "frequency": "Day",
+                    "interval": 1
+                }
+            }
+        },
+        "actions": {
+            "CreateAgentRun": {
+                "type": "Http",
+                "inputs": {
+                    "method": "POST",
+                    "uri": "https://lafoundry57ft.openai.azure.com/openai/threads/@{parameters('threadId')}/runs?api-version=2024-05-01-preview",
+                    "headers": {
+                        "api-key": "@parameters('foundryApiKey')",
+                        "Content-Type": "application/json"
+                    },
+                    "body": {
+                        "assistant_id": "@parameters('agentId')"
+                    }
+                },
+                "runAfter": {}
+            }
+        },
+        "outputs": {},
+        "parameters": {
+            "foundryEndpoint": { "type": "String" },
+            "foundryApiKey": { "type": "SecureString" },
+            "agentId": { "type": "String" },
+            "threadId": { "type": "String" },
+            "assistant_id": { "type": "String" },
+            "$connections": {
+                "type": "Object",
+                "defaultValue": {}
+            }
+        }
+    },
+    "parameters": {
+        "foundryEndpoint": { "value": "" },
+        "foundryApiKey": { "value": "" },
+        "agentId": { "value": "" },
+        "threadId": { "value": "" },
+        "assistant_id": { "value": "" },
+        "$connections": {
+            "type": "Object",
+            "value": {}
+        }
+    }
+}
